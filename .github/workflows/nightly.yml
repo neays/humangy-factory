@@ -1,0 +1,38 @@
+name: HUMANGY nightly shorts
+on:
+  schedule:
+    - cron: '0 1 * * *'        # 20:00 Bogota -> makes tomorrow's 3 Shorts
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Day to produce (YYYY-MM-DD). Empty = tomorrow'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Make Shorts
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python pipeline/run_day.py "${{ github.event.inputs.day }}"
+      - name: Publish files as a GitHub Release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DAY=$(ls out | head -1)
+          [ -z "$DAY" ] && exit 0
+          ls -la out/$DAY
+          gh release create "shorts-$DAY-${{ github.run_number }}" out/$DAY/*.mp4 out/$DAY/*.txt --title "HUMANGY Shorts $DAY" --notes "Shorts listos para subir ($DAY). Revisa cada uno antes de publicar."
