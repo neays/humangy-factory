@@ -1,0 +1,76 @@
+{
+ "id": "2027-01-01_a_boxbed",
+ "publish": "2027-01-01 11:00 America/Bogota",
+ "title": "Your human is cold? Put him in a cupboard 👽 #shorts",
+ "description": "In Brittany, people slept inside wooden boxes with doors. Would you sleep in one?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human is cold? Put him in a cupboard. In Brittany, France, many farmhouses had only one room. So humans built their beds inside wooden boxes. With doors. You climbed in, slid the doors shut, and stayed warm. Some were double-decker. They were the main furniture in rural Brittany until the twentieth century. Goodnight. Close the doors gently.",
+ "shots": [
+  [
+   "Your",
+   "S3c_shut"
+  ],
+  [
+   "In",
+   "S3a_room"
+  ],
+  [
+   "So",
+   "S3e_store"
+  ],
+  [
+   "You",
+   "S3b_climb"
+  ],
+  [
+   "slid",
+   "S3c_shut"
+  ],
+  [
+   "Some",
+   "S3d_double"
+  ],
+  [
+   "They",
+   "S3a_room"
+  ],
+  [
+   "Goodnight.",
+   "O2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "badge",
+   "at": "Brittany,",
+   "text": "BRITTANY, FRANCE",
+   "until": "So"
+  },
+  {
+   "kind": "label",
+   "at": "wooden",
+   "small": "the",
+   "big": "box bed",
+   "color": "green",
+   "until": "You"
+  },
+  {
+   "kind": "label",
+   "at": "double-decker.",
+   "small": "the",
+   "big": "double-decker",
+   "color": "purple",
+   "until": "They"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Box-bed",
+  "https://www.apartmenttherapy.com/box-bed-weird-history-251821"
+ ],
+ "sfx": [
+  [
+   "thunk",
+   "shut,",
+   0.2
+  ]
+ ]
+}

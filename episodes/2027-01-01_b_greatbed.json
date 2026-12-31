@@ -1,0 +1,73 @@
+{
+ "id": "2027-01-01_b_greatbed",
+ "publish": "2027-01-01 16:00 America/Bogota",
+ "title": "A bed for 8 strangers? 👽🛏 #shorts",
+ "description": "The Great Bed of Ware was over 3 meters wide. Who would you share it with?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human hates sleeping alone? Get him a bed for eight. Around 1600, an inn in Ware, England, had a bed over three meters wide. People said it fit at least four couples. Shakespeare even mentioned it in a play. Guests carved their names into it. Today it is in a museum in London. Humans loved this bed so much, they vandalized it.",
+ "shots": [
+  [
+   "Your",
+   "S4b_packed"
+  ],
+  [
+   "Around",
+   "S4a_great"
+  ],
+  [
+   "People",
+   "S4b_packed"
+  ],
+  [
+   "Shakespeare",
+   "S4a_great"
+  ],
+  [
+   "Guests",
+   "S4c_carve"
+  ],
+  [
+   "Today",
+   "S4d_museum"
+  ],
+  [
+   "Humans",
+   "H2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "Ware,",
+   "small": "the",
+   "big": "Great Bed of Ware",
+   "color": "pink",
+   "until": "People"
+  },
+  {
+   "kind": "card",
+   "at": "three",
+   "top": "WIDTH",
+   "num": "3+ m",
+   "unit": "about 11 feet",
+   "pill": "4+ COUPLES",
+   "until": "Shakespeare"
+  },
+  {
+   "kind": "badge",
+   "at": "Shakespeare",
+   "text": "SHAKESPEARE",
+   "until": "Guests"
+  },
+  {
+   "kind": "stamp",
+   "at": "vandalized",
+   "text": "VANDALS!",
+   "dur": 1.8
+  }
+ ],
+ "sources": [
+  "https://www.vam.ac.uk/articles/great-bed-of-ware",
+  "https://en.wikipedia.org/wiki/Great_Bed_of_Ware"
+ ],
+ "sfx": []
+}

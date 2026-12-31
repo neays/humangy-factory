@@ -1,0 +1,57 @@
+{
+ "id": "2027-01-03_c_greathall",
+ "publish": "2027-01-03 20:00 America/Bogota",
+ "title": "Your human wants his own room? 👽 #shorts",
+ "description": "In medieval halls, whole households slept together on sacks of hay. Could you?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human wants his own bedroom? Too fancy. In medieval times, whole households often slept together in one big hall. On sacks of hay. The lord got a raised bed at one end. Everyone else got the floor. Warm, safe, and zero privacy. Goodnight, everyone.",
+ "shots": [
+  [
+   "Your",
+   "L3_floor"
+  ],
+  [
+   "In",
+   "L1_hall"
+  ],
+  [
+   "On",
+   "L3_floor"
+  ],
+  [
+   "The",
+   "L2_lord"
+  ],
+  [
+   "Everyone",
+   "L1_hall"
+  ],
+  [
+   "Warm,",
+   "L3_floor"
+  ],
+  [
+   "Goodnight,",
+   "O2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "hall.",
+   "small": "the",
+   "big": "great hall",
+   "color": "orange",
+   "until": "The"
+  },
+  {
+   "kind": "stamp",
+   "at": "zero",
+   "text": "0% PRIVACY",
+   "dur": 1.8
+  }
+ ],
+ "sources": [
+  "https://www.pressreader.com/uk/homes-and-antiques-magazine/20210901/281651078186928"
+ ],
+ "sfx": []
+}

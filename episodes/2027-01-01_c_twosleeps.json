@@ -1,0 +1,89 @@
+{
+ "id": "2027-01-01_c_twosleeps",
+ "publish": "2027-01-01 20:00 America/Bogota",
+ "title": "Your human wakes up at 3 a.m.? 👽🌙 #shorts",
+ "description": "For centuries, people slept twice a night on purpose. Do you wake up at 3 a.m. too?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human wakes up at 3 a.m.? Do not fix him. For centuries, humans slept twice a night. First sleep. Then, around midnight, they woke up on purpose. They prayed. They ate. They chatted. Some visited the neighbors. Then, second sleep. One historian found over five hundred old references to it. So your human is not broken. He is just old-fashioned.",
+ "shots": [
+  [
+   "Your",
+   "H1_awake"
+  ],
+  [
+   "For",
+   "S1a_dark"
+  ],
+  [
+   "around",
+   "S1b_wake"
+  ],
+  [
+   "prayed.",
+   "S1c_pray"
+  ],
+  [
+   "ate.",
+   "S1d_eat"
+  ],
+  [
+   "chatted.",
+   "S1e_chat"
+  ],
+  [
+   "Some",
+   "S1f_neighbor"
+  ],
+  [
+   "second",
+   "S1a_dark"
+  ],
+  [
+   "One",
+   "S1g_gy"
+  ],
+  [
+   "So",
+   "H2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "badge",
+   "at": "3",
+   "text": "3:00 AM",
+   "dur": 2.0
+  },
+  {
+   "kind": "badge",
+   "at": "First",
+   "text": "FIRST SLEEP",
+   "until": "around"
+  },
+  {
+   "kind": "badge",
+   "at": "second",
+   "text": "SECOND SLEEP",
+   "until": "One"
+  },
+  {
+   "kind": "card",
+   "at": "five",
+   "top": "OLD RECORDS",
+   "num": "500+",
+   "unit": "references",
+   "pill": "HISTORIAN",
+   "until": "So"
+  }
+ ],
+ "sources": [
+  "https://www.scientificamerican.com/article/ancient-sleep-in-modern-t/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763365"
+ ],
+ "sfx": [
+  [
+   "creak",
+   "visited",
+   0.0
+  ]
+ ]
+}

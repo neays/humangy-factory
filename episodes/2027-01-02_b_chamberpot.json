@@ -1,0 +1,70 @@
+{
+ "id": "2027-01-02_b_chamberpot",
+ "publish": "2027-01-02 16:00 America/Bogota",
+ "title": "No bathroom at night? Use the pot 👽🪣 #shorts",
+ "description": "People kept a chamber pot under the bed. Some dining rooms even hid one in the sideboard.\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human needs the bathroom at night? Put a pot under his bed. For centuries, humans kept a chamber pot under the bed. On cold nights, it beat walking outside. Each bedroom usually had its own. And some fancy dining room sideboards had a secret door. For a chamber pot. Right next to dinner. Bon appetit.",
+ "shots": [
+  [
+   "Your",
+   "C1_under"
+  ],
+  [
+   "For",
+   "C1_under"
+  ],
+  [
+   "On",
+   "C2_pull"
+  ],
+  [
+   "Each",
+   "C1_under"
+  ],
+  [
+   "And",
+   "C3_sideboard"
+  ],
+  [
+   "Right",
+   "C4_dinner"
+  ],
+  [
+   "Bon",
+   "H2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "chamber",
+   "small": "the",
+   "big": "chamber pot",
+   "color": "blue",
+   "until": "On"
+  },
+  {
+   "kind": "stamp",
+   "at": "secret",
+   "text": "SECRET DOOR",
+   "dur": 1.8
+  },
+  {
+   "kind": "emoji",
+   "at": "Right",
+   "sym": "!",
+   "dur": 1.8
+  }
+ ],
+ "sources": [
+  "https://collection.sciencemuseumgroup.org.uk/objects/co147836/chamber-pot-europe-1801-1900",
+  "https://www.1stdibs.com/buy/chamber-pot/"
+ ],
+ "sfx": [
+  [
+   "creak",
+   "And",
+   0.4
+  ]
+ ]
+}

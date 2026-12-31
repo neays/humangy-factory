@@ -1,0 +1,60 @@
+{
+ "id": "2027-01-03_a_porcelain",
+ "publish": "2027-01-03 11:00 America/Bogota",
+ "title": "A pillow made of porcelain? 👽🏺 #shorts",
+ "description": "In ancient China, many people slept on hard ceramic pillows to stay cool. Would you?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human's head is too hot? Give him a pillow made of porcelain. In ancient China, many people slept on hard pillows of ceramic, wood or stone. Porcelain pillows stayed cool on hot summer nights. They were popular in the Song dynasty. But some people complained they were too cold. Humans. Never happy.",
+ "shots": [
+  [
+   "Your",
+   "P1_porcelain"
+  ],
+  [
+   "In",
+   "P2_close"
+  ],
+  [
+   "Porcelain",
+   "P1_porcelain"
+  ],
+  [
+   "They",
+   "P2_close"
+  ],
+  [
+   "But",
+   "P3_cold"
+  ],
+  [
+   "Humans.",
+   "H2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "porcelain.",
+   "small": "the",
+   "big": "porcelain pillow",
+   "color": "blue",
+   "until": "In"
+  },
+  {
+   "kind": "badge",
+   "at": "Song",
+   "text": "SONG DYNASTY",
+   "until": "But"
+  },
+  {
+   "kind": "emoji",
+   "at": "cold.",
+   "sym": "drop",
+   "dur": 1.8
+  }
+ ],
+ "sources": [
+  "https://wellcomecollection.org/stories/chinese-pillow-history",
+  "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-object/pillow"
+ ],
+ "sfx": []
+}

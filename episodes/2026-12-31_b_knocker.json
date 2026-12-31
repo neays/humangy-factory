@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-31_b_knocker",
+ "publish": "2026-12-31 19:30 America/Bogota",
+ "title": "Your human won't wake up? 👽⏰ #shorts",
+ "description": "Before alarm clocks, people paid someone to shoot peas at their window. Would you hire one?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human won't wake up? Pay someone to shoot peas at his window. Before alarm clocks were cheap, British workers paid knocker-uppers to wake them. They walked the streets before sunrise, tapping on windows with long sticks. For a few pennies a week. In London, Mary Smith used a pea shooter. Dried peas. Every morning. Some would not leave until you were awake. So who woke up the knocker-upper?",
+ "shots": [
+  [
+   "Your",
+   "S6d_peas"
+  ],
+  [
+   "Before",
+   "S6a_street"
+  ],
+  [
+   "They",
+   "S6b_tap"
+  ],
+  [
+   "For",
+   "S6a_street"
+  ],
+  [
+   "In",
+   "S6c_shooter"
+  ],
+  [
+   "Dried",
+   "S6d_peas"
+  ],
+  [
+   "Some",
+   "S6b_tap"
+  ],
+  [
+   "So",
+   "S6e_who"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "knocker-uppers",
+   "small": "the",
+   "big": "knocker-upper",
+   "color": "blue",
+   "until": "They"
+  },
+  {
+   "kind": "badge",
+   "at": "few",
+   "text": "A FEW PENNIES A WEEK",
+   "until": "In"
+  },
+  {
+   "kind": "label",
+   "at": "Mary",
+   "small": "London",
+   "big": "Mary Smith",
+   "color": "green",
+   "until": "Dried"
+  },
+  {
+   "kind": "emoji",
+   "at": "who",
+   "sym": "?",
+   "dur": 3.0
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Knocker-up",
+  "https://www.bbc.com/news/uk-england-35840393",
+  "https://en.wikipedia.org/wiki/Mary_Smith_(knocker_upper)"
+ ],
+ "sfx": [
+  [
+   "pop",
+   "Dried",
+   0.0
+  ],
+  [
+   "pop",
+   "Dried",
+   0.3
+  ],
+  [
+   "pop",
+   "Dried",
+   0.6
+  ]
+ ]
+}

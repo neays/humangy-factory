@@ -1,0 +1,60 @@
+{
+ "id": "2027-01-03_b_curtains",
+ "publish": "2027-01-03 16:00 America/Bogota",
+ "title": "Why beds had curtains 👽🛏 #shorts",
+ "description": "Four-poster bed curtains kept the warmth in and gave privacy from servants sleeping nearby.\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human wants privacy? Hang curtains around his bed. Four-poster beds had heavy curtains for a reason. Bedrooms were cold and drafty, so the curtains kept the warmth in. And servants often slept in the same room. So the curtains gave a little privacy. Close the curtains, human. Pretend you are alone.",
+ "shots": [
+  [
+   "Your",
+   "K3_closed"
+  ],
+  [
+   "Four-poster",
+   "K1_curtains"
+  ],
+  [
+   "Bedrooms",
+   "K1_curtains"
+  ],
+  [
+   "And",
+   "K2_servants"
+  ],
+  [
+   "So",
+   "K3_closed"
+  ],
+  [
+   "Close",
+   "H2_gy"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "Four-poster",
+   "small": "the",
+   "big": "four-poster bed",
+   "color": "pink",
+   "until": "Bedrooms"
+  },
+  {
+   "kind": "emoji",
+   "at": "servants",
+   "sym": "!",
+   "dur": 2.0
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Four-poster_bed",
+  "https://www.metmuseum.org/art/collection/search/439"
+ ],
+ "sfx": [
+  [
+   "whoosh",
+   "Close",
+   0.0
+  ]
+ ]
+}

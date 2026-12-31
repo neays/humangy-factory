@@ -1,0 +1,70 @@
+{
+ "id": "2027-01-02_a_warmingpan",
+ "publish": "2027-01-02 11:00 America/Bogota",
+ "title": "Your human's bed is cold? Add fire 👽🔥 #shorts",
+ "description": "People used to slide pans of hot coals into their beds. Would you try it?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human's bed is cold? Fill a pan with fire. Humans used a warming pan: a metal pan on a long handle, filled with hot coals from the fire. Then they slid it between the sheets, right before bed. Servants had to be careful not to scorch the linen. So yes. Humans put fire in their beds. On purpose.",
+ "shots": [
+  [
+   "Your",
+   "W3_glow"
+  ],
+  [
+   "Humans",
+   "W1_coals"
+  ],
+  [
+   "filled",
+   "W1_coals"
+  ],
+  [
+   "Then",
+   "W2_slide"
+  ],
+  [
+   "Servants",
+   "W4_scorch"
+  ],
+  [
+   "So",
+   "H2_gy"
+  ],
+  [
+   "Humans#2",
+   "W3_glow"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "warming",
+   "small": "the",
+   "big": "warming pan",
+   "color": "orange",
+   "until": "Then"
+  },
+  {
+   "kind": "stamp",
+   "at": "scorch",
+   "text": "HOT!",
+   "dur": 1.6
+  },
+  {
+   "kind": "emoji",
+   "at": "purpose.",
+   "sym": "!",
+   "dur": 1.5
+  }
+ ],
+ "sources": [
+  "https://collections.vam.ac.uk/item/O77414/warming-pan-unknown",
+  "https://www.thehenryford.org/collections/explore/artifact/536745"
+ ],
+ "sfx": [
+  [
+   "drip",
+   "Servants",
+   0.3
+  ]
+ ]
+}

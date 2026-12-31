@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-31_c_takamakura",
+ "publish": "2026-12-31 21:30 America/Bogota",
+ "title": "Your human has bad hair? 👽🍚 #shorts",
+ "description": "Apprentice geisha slept on a wooden stand with rice around it. Could you sleep like this?\n\n#shorts #history #funny #alien #petHuman",
+ "text": "Your human has bad hair? Make him sleep on wood. In Japan, apprentice geisha, called maiko, wore their own hair in elaborate styles, reset once a week. So they slept on a tall wooden stand under the neck. Less a pillow, more a cradle. And rice was sprinkled around it. Roll off in your sleep, and your hair is full of rice. Back to the hairdresser. Sweet dreams, human.",
+ "shots": [
+  [
+   "Your",
+   "S5a_pillow"
+  ],
+  [
+   "In",
+   "S5d_gy"
+  ],
+  [
+   "So",
+   "S5a_pillow"
+  ],
+  [
+   "Less",
+   "S5b_rice"
+  ],
+  [
+   "And",
+   "S5b_rice"
+  ],
+  [
+   "Roll",
+   "S5c_roll"
+  ],
+  [
+   "Back",
+   "S5d_gy"
+  ],
+  [
+   "Sweet",
+   "S5a_pillow"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "maiko,",
+   "small": "the",
+   "big": "maiko",
+   "color": "pink",
+   "until": "So"
+  },
+  {
+   "kind": "label",
+   "at": "tall",
+   "small": "the",
+   "big": "takamakura",
+   "color": "purple",
+   "until": "Less"
+  },
+  {
+   "kind": "stamp",
+   "at": "full",
+   "text": "RICE!",
+   "dur": 1.6
+  }
+ ],
+ "sources": [
+  "https://mai-ko.com/travel/culture-in-japan/geisha/the-hairstyles-of-geisha-and-maiko/",
+  "https://en.wikipedia.org/wiki/Nihongami"
+ ],
+ "sfx": [
+  [
+   "boing",
+   "Roll",
+   0.6
+  ]
+ ]
+}
