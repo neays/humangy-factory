@@ -1,19 +1,60 @@
 name: HUMANGY nightly shorts
 on:
   schedule:
-    - cron: '0 1 * * *'        # 20:00 Bogota -> makes tomorrow's 3 Shorts
+    - cron: '0 1 * * *'   # 20:00 Bogota
   workflow_dispatch:
     inputs:
       day:
-        description: 'Day to produce (YYYY-MM-DD). Empty = tomorrow'
+        description: 'Day to produce (YYYY-MM-DD). Empty = tomorrow (Bogota)'
         required: false
         default: ''
 permissions:
   contents: write
 jobs:
-  make:
-    runs-on: ubuntu-latest
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      day: ${{ steps.p.outputs.day }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 pipeline/plan.py "${{ github.event.inputs.day }}"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        if: matrix.scene != 'none'
+      - uses: actions/setup-python@v5
+        if: matrix.scene != 'none'
+        with:
+          python-version: '3.13'
+      - name: Install Blender module
+        if: matrix.scene != 'none'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 numpy opencv-python-headless
+      - name: Render plates
+        if: matrix.scene != 'none'
+        run: python engine/render_shots.py ${{ matrix.scene }} plates ${{ matrix.shots }}
+      - uses: actions/upload-artifact@v4
+        if: matrix.scene != 'none'
+        with:
+          name: plates-${{ matrix.name }}
+          path: plates
+          retention-days: 2
+  make:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,16 +64,21 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
-      - name: Make Shorts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plates-*
+          path: assets/plates
+          merge-multiple: true
+        continue-on-error: true
+      - name: Make shorts
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: python pipeline/run_day.py "${{ github.event.inputs.day }}"
-      - name: Publish files as a GitHub Release
+        run: python pipeline/run_day.py "${{ needs.plan.outputs.day }}"
+      - name: Publish release (private draft files for review)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          DAY=$(ls out | head -1)
-          [ -z "$DAY" ] && exit 0
-          ls -la out/$DAY
-          gh release create "shorts-$DAY-${{ github.run_number }}" out/$DAY/*.mp4 out/$DAY/*.txt --title "HUMANGY Shorts $DAY" --notes "Shorts listos para subir ($DAY). Revisa cada uno antes de publicar."
+          DAY="${{ needs.plan.outputs.day }}"
+          ls out/$DAY/*.mp4 >/dev/null 2>&1 || { echo "no videos"; exit 1; }
+          gh release create "shorts-$DAY-${{ github.run_number }}" out/$DAY/*.mp4 out/$DAY/*.txt --title "HUMANGY Shorts $DAY" --notes "Review before publishing."

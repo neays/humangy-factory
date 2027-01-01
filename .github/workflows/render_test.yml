@@ -1,0 +1,28 @@
+name: HUMANGY render test
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        default: 'shots_bath'
+      shot:
+        default: 'B_hook'
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6
+          pip install -q bpy==5.3.1 numpy opencv-python-headless
+          nproc
+      - run: time python engine/render_shots.py ${{ github.event.inputs.scene }} plates ${{ github.event.inputs.shot }} 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-test
+          path: plates
