@@ -74,7 +74,17 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python pipeline/run_day.py "${{ needs.plan.outputs.day }}"
-      - name: Publish release (private draft files for review)
+      - name: Previews (contact sheets pushed to branch 'previews')
+        if: always()
+        run: |
+          DAY="${{ needs.plan.outputs.day }}"
+          mkdir -p /tmp/prev && for f in out/$DAY/*.mp4; do [ -f "$f" ] || continue; b=$(basename "$f" .mp4); ffmpeg -y -loglevel error -i "$f" -vf "fps=1/3,scale=180:320,tile=6x2" -frames:v 1 /tmp/prev/$b.jpg; cp out/$DAY/$b.txt /tmp/prev/ 2>/dev/null || true; done
+          git config user.email "actions@github.com"; git config user.name "humangy-bot"
+          git fetch -q origin previews && git checkout -q previews || git checkout -q --orphan previews
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p previews/$DAY && cp /tmp/prev/* previews/$DAY/ 2>/dev/null || true
+          git add previews && git commit -qm "previews $DAY" && git push -q origin previews || echo "no previews"
+      - name: Publish release (files for review)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}

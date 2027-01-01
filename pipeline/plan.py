@@ -13,8 +13,8 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'episodes', '*.json'))):
     for _, s in e['shots']:
         if s not in shots:
             shots.append(s)
-    for i in range(0, len(shots), 2):
-        jobs.append({'scene': e['scene'], 'shots': ','.join(shots[i:i + 2]), 'name': '%s_%d' % (e['id'], i // 2)})
+    for i in range(0, len(shots), 1):
+        jobs.append({'scene': e['scene'], 'shots': shots[i], 'name': '%s_%s' % (e['id'], shots[i])})
 if not jobs:
     jobs = [{'scene': 'none', 'shots': 'none', 'name': 'none'}]
 out = os.environ.get('GITHUB_OUTPUT')
