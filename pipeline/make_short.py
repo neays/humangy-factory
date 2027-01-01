@@ -22,7 +22,7 @@ MODELS = [os.environ.get('HUMANGY_MODEL', 'eleven_v4'), 'eleven_multilingual_v2'
 SPEED = 1.12                                                                # style guide: voice ~1.12x
 NIGHT = {'H1_awake', 'S1a_dark', 'S1b_wake', 'S1c_pray', 'S1d_eat', 'S1e_chat', 'S1f_neighbor', 'S1h_candle', 'S1i_ceiling',
          'S6a_street', 'S6b_tap', 'S6e_who', 'GY_street', 'GY_mary', 'W3_glow', 'C2_pull', 'K3_closed', 'L1_hall', 'L3_floor'}
-ONEWAY = {'T_box1', 'T_box2', 'T_pan1', 'T_cur1', 'T_pile1', 'S3b_climb', 'S3c_shut', 'S5c_roll', 'W2_slide', 'C2_pull', 'C3_sideboard', 'R3_key', 'K3_closed', 'R4_pad'}
+ONEWAY = {'B_pot1', 'B_gar1', 'B_king1', 'B_rom1', 'B_rom3', 'B_end', 'T_box1', 'T_box2', 'T_pan1', 'T_cur1', 'T_pile1', 'S3b_climb', 'S3c_shut', 'S5c_roll', 'W2_slide', 'C2_pull', 'C3_sideboard', 'R3_key', 'K3_closed', 'R4_pad'}
 COLORS = dict(blue=(66, 133, 244), orange=(240, 120, 40), green=(40, 170, 120), pink=(230, 80, 140), purple=(140, 90, 220))
 
 
@@ -201,7 +201,7 @@ def build_audio(voice_wav, tl, events, extra_sfx, end, out_wav):
     rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)
     mus = mus / (rms(mus) + 1e-9) * 0.12 * 10 ** (-15 / 20)          # music 15 dB under voice
     cues = [('whoosh', max(0.0, st - 0.06)) for st, en, sh in tl[1:]]
-    cues += [('stamp' if e['kind'] == 'stamp' else 'pop', e['t0']) for e in events]
+    cues += [('stamp' if e['kind'] == 'stamp' else 'pop', e['t0']) for e in events if e['kind'] != 'snow']
     cues += extra_sfx
     bus = np.zeros(n)
     for i, (k, t) in enumerate(cues):
