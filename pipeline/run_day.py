@@ -26,7 +26,10 @@ def main():
     ok = 0
     for e in eps:
         try:
-            make_short.make(e, out); ok += 1
+            meta = json.load(open(e))
+            v = os.path.join(ROOT, meta['voice']) if meta.get('voice') else None
+            w = os.path.join(ROOT, meta['words']) if meta.get('words') else None
+            make_short.make(e, out, voice=v, words_json=w); ok += 1
         except Exception as ex:
             print('FAILED', e, repr(ex), flush=True)
     print('made %d/%d' % (ok, len(eps)))

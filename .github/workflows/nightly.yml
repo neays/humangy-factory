@@ -78,7 +78,7 @@ jobs:
         if: always()
         run: |
           DAY="${{ needs.plan.outputs.day }}"
-          mkdir -p /tmp/prev && for f in out/$DAY/*.mp4; do [ -f "$f" ] || continue; b=$(basename "$f" .mp4); ffmpeg -y -loglevel error -i "$f" -vf "fps=1/3,scale=180:320,tile=6x2" -frames:v 1 /tmp/prev/$b.jpg; cp out/$DAY/$b.txt /tmp/prev/ 2>/dev/null || true; done
+          mkdir -p /tmp/prev && for f in out/$DAY/*.mp4; do [ -f "$f" ] || continue; b=$(basename "$f" .mp4); ffmpeg -y -loglevel error -i "$f" -vf "fps=1/3,scale=180:320,tile=6x2" -frames:v 1 /tmp/prev/$b.jpg; cp out/$DAY/$b.txt out/$DAY/$b.mp4 /tmp/prev/ 2>/dev/null || true; done
           git config user.email "actions@github.com"; git config user.name "humangy-bot"
           git fetch -q origin previews && git checkout -q previews || git checkout -q --orphan previews
           git rm -rq --cached . >/dev/null 2>&1 || true

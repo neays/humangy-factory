@@ -1,0 +1,131 @@
+{
+ "id": "bathroom",
+ "publish": "2027-01-02 12:00 America/Bogota",
+ "scene": "shots_bath",
+ "title": "Can Your Pet Humans Survive Without a Bathroom? 👽🚽 #shorts",
+ "description": "Gy tests 4 REAL ways humans went to the bathroom before modern toilets: chamber pots, the castle garderobe (clothes hung inside so the ammonia killed fleas), the king's Groom of the Stool and Roman public latrines with a shared sponge on a stick.\n\n#pethuman #alien #history #shorts",
+ "sources": [
+  "Garderobe: World History Encyclopedia, 'Toilets in a Medieval Castle' (2018)",
+  "Garderobe clothes & fleas: Smithsonian Magazine; Futura Sciences",
+  "Roman foricae & tersorium: UNRV; Smithsonian Magazine; Popular Science",
+  "Groom of the Stool: Wikipedia; Historic UK; Tudor Society"
+ ],
+ "text": "Can your pet humans survive without a bathroom? No toilet. No paper. Method one: the chamber pot. Under the bed. Emptied every morning. Method two: the garderobe. A hole in the castle wall, straight into the moat. They hung their clothes in there. The smell killed the fleas. Method three: the Groom of the Stool. The king had a servant just for this. Method four: the Roman toilet. One long bench. Everyone together. And one sponge on a stick. Shared. I'm their groom now. I brought a sponge.",
+ "shots": [
+  [
+   "Can",
+   "B_hook"
+  ],
+  [
+   "No",
+   "B_dance"
+  ],
+  [
+   "paper.",
+   "B_paper"
+  ],
+  [
+   "Method",
+   "B_pot1"
+  ],
+  [
+   "Emptied",
+   "B_pot2"
+  ],
+  [
+   "Method#2",
+   "B_gar1"
+  ],
+  [
+   "They",
+   "B_gar2"
+  ],
+  [
+   "smell",
+   "B_gar3"
+  ],
+  [
+   "Method#3",
+   "B_king1"
+  ],
+  [
+   "king",
+   "B_king2"
+  ],
+  [
+   "Method#4",
+   "B_rom1"
+  ],
+  [
+   "Everyone",
+   "B_rom2"
+  ],
+  [
+   "And#2",
+   "B_rom3"
+  ],
+  [
+   "I'm",
+   "B_gy2"
+  ],
+  [
+   "brought",
+   "B_end"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "chamber",
+   "small": "method 1",
+   "big": "the chamber pot",
+   "color": "blue",
+   "until": "Under"
+  },
+  {
+   "kind": "label",
+   "at": "garderobe.",
+   "small": "method 2",
+   "big": "the garderobe",
+   "color": "orange",
+   "until": "A"
+  },
+  {
+   "kind": "emoji",
+   "at": "smell",
+   "sym": "!",
+   "dur": 1.2
+  },
+  {
+   "kind": "label",
+   "at": "Groom",
+   "small": "method 3",
+   "big": "groom of the stool",
+   "color": "purple",
+   "until": "The#2"
+  },
+  {
+   "kind": "label",
+   "at": "Roman",
+   "small": "method 4",
+   "big": "the roman toilet",
+   "color": "green",
+   "until": "One"
+  },
+  {
+   "kind": "stamp",
+   "at": "Shared.",
+   "text": "SHARED",
+   "dur": 1.2
+  },
+  {
+   "kind": "emoji",
+   "at": "sponge.#2",
+   "sym": "!",
+   "dur": 1.5
+  }
+ ],
+ "sfx": [],
+ "voice": "voices/bathroom_raw.wav",
+ "words": "voices/bathroom_words_raw.json"
+}
