@@ -1,0 +1,137 @@
+{
+ "id": "wakeup",
+ "publish": "2027-01-03 12:00 America/Bogota",
+ "scene": "shots_wake",
+ "title": "Can Your Pet Humans Wake Up Without an Alarm? 👽⏰ #shorts",
+ "description": "Gy tests 4 REAL ways humans woke up before phones: the candle clock with nails, the knocker-upper's long pole, Mary Smith's pea shooter, and Levi Hutchins' 1787 alarm clock that could only ring at 4 a.m.\n\n#pethuman #alien #history #shorts",
+ "sources": [
+  "Candle alarm clocks with nails: My Modern Met; Withings 'History of Waking Up'",
+  "Knocker-uppers & Mary Smith's pea shooter: Atlas Obscura; BBC",
+  "Levi Hutchins' 1787 alarm clock (only 4 a.m.): Wikipedia; History.com; Atlas Obscura"
+ ],
+ "text": "Can your pet humans wake up without an alarm? No phone. No clock. Method one: the candle clock. Stick nails in the candle. When the wax melts, the nail drops. Clang. Method two: the knocker-upper. A stranger taps your window with a long pole. You pay him for this. Method three: the pea shooter. In London, Mary Smith shot dried peas at windows. Method four: the first alarm clock. Seventeen eighty-seven. It could only ring at four a.m. I set all of them. At once.",
+ "shots": [
+  [
+   "Can",
+   "W_hook"
+  ],
+  [
+   "No",
+   "W_sleep"
+  ],
+  [
+   "clock.",
+   "W_noclock"
+  ],
+  [
+   "Method",
+   "W_candle1"
+  ],
+  [
+   "When",
+   "W_candle2"
+  ],
+  [
+   "Method#2",
+   "W_gy1"
+  ],
+  [
+   "A",
+   "W_knock1"
+  ],
+  [
+   "taps",
+   "W_knock2"
+  ],
+  [
+   "Method#3",
+   "W_pea1"
+  ],
+  [
+   "Mary",
+   "W_pea2"
+  ],
+  [
+   "Method#4",
+   "W_clock1"
+  ],
+  [
+   "only",
+   "W_clock2"
+  ],
+  [
+   "I",
+   "W_gy2"
+  ],
+  [
+   "At",
+   "W_all"
+  ],
+  [
+   "once.",
+   "W_end"
+  ]
+ ],
+ "events": [
+  {
+   "kind": "emoji",
+   "at": "Can",
+   "sym": "zzz",
+   "dur": 2.0
+  },
+  {
+   "kind": "label",
+   "at": "candle",
+   "small": "method 1",
+   "big": "the candle clock",
+   "color": "orange",
+   "until": "Stick"
+  },
+  {
+   "kind": "stamp",
+   "at": "Clang.",
+   "text": "CLANG!",
+   "dur": 1.0
+  },
+  {
+   "kind": "label",
+   "at": "knocker-upper.",
+   "small": "method 2",
+   "big": "the knocker-upper",
+   "color": "blue",
+   "until": "A"
+  },
+  {
+   "kind": "label",
+   "at": "pea",
+   "small": "method 3",
+   "big": "the pea shooter",
+   "color": "green",
+   "until": "In"
+  },
+  {
+   "kind": "label",
+   "at": "first",
+   "small": "method 4",
+   "big": "1787 alarm clock",
+   "color": "purple",
+   "until": "Seventeen"
+  },
+  {
+   "kind": "card",
+   "at": "four",
+   "top": "RINGS AT",
+   "num": "4",
+   "unit": "a.m.",
+   "pill": "ONLY",
+   "dur": 1.8
+  },
+  {
+   "kind": "emoji",
+   "at": "once.",
+   "sym": "!",
+   "dur": 1.5
+  }
+ ],
+ "sfx": []
+}
