@@ -21,7 +21,7 @@ VOICE_ID = os.environ.get('HUMANGY_VOICE_ID', 'Cx1u6YPIa1SPiAbYj3gJ')      # "Ra
 MODELS = [os.environ.get('HUMANGY_MODEL', 'eleven_v4'), 'eleven_multilingual_v2']
 SPEED = 1.12                                                                # style guide: voice ~1.12x
 NIGHT = {'H1_awake', 'S1a_dark', 'S1b_wake', 'S1c_pray', 'S1d_eat', 'S1e_chat', 'S1f_neighbor', 'S1h_candle', 'S1i_ceiling',
-         'S6a_street', 'S6b_tap', 'S6e_who', 'W3_glow', 'C2_pull', 'K3_closed', 'L1_hall', 'L3_floor'}
+         'S6a_street', 'S6b_tap', 'S6e_who', 'GY_street', 'GY_mary', 'W3_glow', 'C2_pull', 'K3_closed', 'L1_hall', 'L3_floor'}
 ONEWAY = {'S3b_climb', 'S3c_shut', 'S5c_roll', 'W2_slide', 'C2_pull', 'C3_sideboard', 'R3_key', 'K3_closed', 'R4_pad'}
 COLORS = dict(blue=(66, 133, 244), orange=(240, 120, 40), green=(40, 170, 120), pink=(230, 80, 140), purple=(140, 90, 220))
 
