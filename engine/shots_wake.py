@@ -74,8 +74,8 @@ def build():
     R['bell'] = G.empty('wk_bell')
     G.sphere('wk_bellm', 0.09, (0, 0, 0), scale=(1, 1, 0.7), mat=gold, parent=R['bell'], outline=0.006)
     G.cyl('wk_bellpin', 0.01, 0.08, (0, 0, -0.06), mat=dark, parent=R['bell'], outline=0.003)
-    piece(R, 'clock', R['bell'], 5)
     R['bell'].location = (cx, cy, 1.30)
+    piece(R, 'clock', R['bell'], 5)
     return R
 
 
@@ -190,7 +190,7 @@ def update(R, shot, k):
     elif shot in ('W_knock1', 'W_knock2'):
         if shot == 'W_knock1':
             u = smooth(min(1, p * 1.4))
-            show(kn); stand_at(kn, (ZK[0] - 0.9 * (1 - u), ZK[1] - 0.2 * (1 - u), 0.06 + 0.02 * abs(math.sin(t * 12)) * (1 - u)), 110 + 50 * u)
+            show(kn); stand_at(kn, (ZK[0] + 0.5 * (1 - u), ZK[1] - 0.6 * (1 - u), 0.06 + 0.02 * abs(math.sin(t * 12)) * (1 - u)), 200 - 40 * u)
             kn.set(t, blink=G.blink_curve(t, 1.6), brow=0.2, mouth=0.2, head=(10 * u, 0, 0), arms=(150 * u, 20))
             if u > 0.95:
                 knocker(0)

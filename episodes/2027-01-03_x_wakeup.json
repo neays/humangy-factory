@@ -74,12 +74,6 @@
  ],
  "events": [
   {
-   "kind": "emoji",
-   "at": "Can",
-   "sym": "zzz",
-   "dur": 2.0
-  },
-  {
    "kind": "label",
    "at": "candle",
    "small": "method 1",
@@ -119,7 +113,7 @@
   },
   {
    "kind": "card",
-   "at": "four",
+   "at": "four#2",
    "top": "RINGS AT",
    "num": "4",
    "unit": "a.m.",
