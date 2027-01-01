@@ -22,7 +22,7 @@ MODELS = [os.environ.get('HUMANGY_MODEL', 'eleven_v4'), 'eleven_multilingual_v2'
 SPEED = 1.12                                                                # style guide: voice ~1.12x
 NIGHT = {'H1_awake', 'S1a_dark', 'S1b_wake', 'S1c_pray', 'S1d_eat', 'S1e_chat', 'S1f_neighbor', 'S1h_candle', 'S1i_ceiling',
          'S6a_street', 'S6b_tap', 'S6e_who', 'GY_street', 'GY_mary', 'W3_glow', 'C2_pull', 'K3_closed', 'L1_hall', 'L3_floor'}
-ONEWAY = {'S3b_climb', 'S3c_shut', 'S5c_roll', 'W2_slide', 'C2_pull', 'C3_sideboard', 'R3_key', 'K3_closed', 'R4_pad'}
+ONEWAY = {'T_box1', 'T_box2', 'T_pan1', 'T_cur1', 'T_pile1', 'S3b_climb', 'S3c_shut', 'S5c_roll', 'W2_slide', 'C2_pull', 'C3_sideboard', 'R3_key', 'K3_closed', 'R4_pad'}
 COLORS = dict(blue=(66, 133, 244), orange=(240, 120, 40), green=(40, 170, 120), pink=(230, 80, 140), purple=(140, 90, 220))
 
 
@@ -125,6 +125,28 @@ def plate(shot, k):
     return _cache[key]
 
 
+_nf = {}
+
+
+def plate_frames(shot):
+    if shot not in _nf:
+        _nf[shot] = len([f for f in os.listdir(os.path.join(PLATES, shot)) if f.endswith('.jpg')])
+    return _nf[shot]
+
+
+_rs = np.random.RandomState(11)
+FLAKES = [(_rs.uniform(0, 1080), _rs.uniform(0, 1920), _rs.uniform(2.5, 9.0), _rs.uniform(90, 260), _rs.uniform(0, 6.28)) for _ in range(110)]
+
+
+def snow_layer(img, t):
+    over = img.copy()
+    for x0, y0, r, v, ph in FLAKES:
+        y = (y0 + v * t * (r / 6.0)) % 1960 - 20
+        x = x0 + 18 * math.sin(t * 1.3 + ph)
+        cv2.circle(over, (int(x), int(y)), int(r), (255, 255, 255), -1, cv2.LINE_AA)
+    return cv2.addWeighted(over, 0.85, img, 0.15, 0)
+
+
 def night_grade(img):
     f = img.astype(np.float32) / 255.0
     lum = f.max(axis=2, keepdims=True)
@@ -146,11 +168,12 @@ def render_video(tl, words, events, end, out_mp4):
             ti += 1
         st, en, shot = tl[ti]
         u = t - st; dur = max(0.5, en - st)
-        n = int(u * 12)
+        nf = plate_frames(shot); pf = 24 if nf >= 48 else 12
+        n = int(u * pf)
         if shot in ONEWAY:
-            k = min(n, 23)
+            k = min(n, nf - 1)
         else:
-            m = n % 46; k = m if m < 24 else 46 - m
+            per = 2 * (nf - 1); m = n % per; k = m if m < nf else per - m
         img = plate(shot, k)
         z = 1.0 + 0.08 * (u / dur)
         h, w = img.shape[:2]; cw, ch = int(w / z), int(h / z)
@@ -158,6 +181,9 @@ def render_video(tl, words, events, end, out_mp4):
         img = cv2.resize(img[y0:y0 + ch, x0:x0 + cw], (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
         if shot in NIGHT:
             img = night_grade(img)
+        for ev in events:
+            if ev['kind'] == 'snow' and ev['t0'] <= t <= ev['t1']:
+                img = snow_layer(img, t)
         base = Image.fromarray(img[..., ::-1]).convert('RGBA')
         base.alpha_composite(OV.compose(t, caps, end, events, anch))
         p.stdin.write(np.asarray(base.convert('RGB')).tobytes())
