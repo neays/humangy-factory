@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_eyes"
+  ],
+  [
+   "Do",
    "H1_awake"
   ],
   [
@@ -35,7 +39,7 @@
   ],
   [
    "second",
-   "S1a_dark"
+   "GY_fork"
   ],
   [
    "One",
@@ -43,7 +47,11 @@
   ],
   [
    "So",
-   "H2_gy"
+   "GY_confused"
+  ],
+  [
+   "He",
+   "GY_low"
   ]
  ],
  "events": [

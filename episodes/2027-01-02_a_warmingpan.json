@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_confused"
+  ],
+  [
+   "Fill",
    "W3_glow"
   ],
   [
@@ -15,7 +19,7 @@
   ],
   [
    "filled",
-   "W1_coals"
+   "GY_eyes"
   ],
   [
    "Then",
@@ -27,11 +31,15 @@
   ],
   [
    "So",
-   "H2_gy"
+   "GY_fork"
   ],
   [
    "Humans#2",
    "W3_glow"
+  ],
+  [
+   "On",
+   "GY_low"
   ]
  ],
  "events": [

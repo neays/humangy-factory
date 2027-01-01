@@ -7,11 +7,15 @@
  "shots": [
   [
    "Your",
+   "GY_fork"
+  ],
+  [
+   "Put",
    "C1_under"
   ],
   [
    "For",
-   "C1_under"
+   "GY_eyes"
   ],
   [
    "On",
@@ -26,12 +30,16 @@
    "C3_sideboard"
   ],
   [
+   "For#2",
+   "GY_confused"
+  ],
+  [
    "Right",
    "C4_dinner"
   ],
   [
    "Bon",
-   "H2_gy"
+   "GY_low"
   ]
  ],
  "events": [

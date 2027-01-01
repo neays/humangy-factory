@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_confused"
+  ],
+  [
+   "Tighten",
    "R2_sag"
   ],
   [
@@ -15,6 +19,10 @@
   ],
   [
    "Over",
+   "GY_eyes"
+  ],
+  [
+   "the",
    "R2_sag"
   ],
   [
@@ -22,12 +30,16 @@
    "R3_key"
   ],
   [
+   "twist",
+   "GY_fork"
+  ],
+  [
    "A",
    "R4_pad"
   ],
   [
    "Sleep",
-   "H2_gy"
+   "GY_low"
   ]
  ],
  "events": [

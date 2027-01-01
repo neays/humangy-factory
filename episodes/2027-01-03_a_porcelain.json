@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_fork"
+  ],
+  [
+   "Give",
    "P1_porcelain"
   ],
   [
@@ -15,6 +19,10 @@
   ],
   [
    "Porcelain",
+   "GY_eyes"
+  ],
+  [
+   "stayed",
    "P1_porcelain"
   ],
   [
@@ -27,7 +35,7 @@
   ],
   [
    "Humans.",
-   "H2_gy"
+   "GY_confused"
   ]
  ],
  "events": [

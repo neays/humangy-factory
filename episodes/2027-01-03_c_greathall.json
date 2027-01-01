@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_confused"
+  ],
+  [
+   "Too",
    "L3_floor"
   ],
   [
@@ -15,7 +19,7 @@
   ],
   [
    "On",
-   "L3_floor"
+   "GY_eyes"
   ],
   [
    "The",
@@ -31,7 +35,7 @@
   ],
   [
    "Goodnight,",
-   "O2_gy"
+   "GY_fork"
   ]
  ],
  "events": [

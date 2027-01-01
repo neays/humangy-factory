@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_confused"
+  ],
+  [
+   "Put",
    "S3c_shut"
   ],
   [
@@ -15,6 +19,10 @@
   ],
   [
    "So",
+   "GY_eyes"
+  ],
+  [
+   "built",
    "S3e_store"
   ],
   [
@@ -26,6 +34,10 @@
    "S3c_shut"
   ],
   [
+   "and",
+   "GY_fork"
+  ],
+  [
    "Some",
    "S3d_double"
   ],
@@ -35,7 +47,7 @@
   ],
   [
    "Goodnight.",
-   "O2_gy"
+   "GY_low"
   ]
  ],
  "events": [

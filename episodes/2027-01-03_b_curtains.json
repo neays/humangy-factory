@@ -7,6 +7,10 @@
  "shots": [
   [
    "Your",
+   "GY_eyes"
+  ],
+  [
+   "Hang",
    "K3_closed"
   ],
   [
@@ -15,6 +19,10 @@
   ],
   [
    "Bedrooms",
+   "GY_confused"
+  ],
+  [
+   "so",
    "K1_curtains"
   ],
   [
@@ -27,7 +35,11 @@
   ],
   [
    "Close",
-   "H2_gy"
+   "GY_fork"
+  ],
+  [
+   "Pretend",
+   "GY_low"
   ]
  ],
  "events": [
