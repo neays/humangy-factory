@@ -5,7 +5,7 @@ usage:
   python pipeline/make_short.py episodes/X.json out/ --voice local.wav --words local_words.json   (offline test)
 """
 import sys, os, json, math, base64, subprocess, argparse, re
-import numpy as np, cv2
+import numpy as np, cv2, shutil
 from PIL import Image
 from scipy.io import wavfile
 
@@ -223,6 +223,13 @@ def make(ep_path, outdir, voice=None, words_json=None):
     else:
         raw = base + '_voice_raw.wav'
         words = tts(ep['text'], raw)
+        # cache the paid voice in the repo so re-renders don't spend credits again
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+        vdir = os.path.join(root, 'voices'); os.makedirs(vdir, exist_ok=True)
+        shutil.copy(raw, os.path.join(vdir, ep['id'] + '_raw.wav'))
+        json.dump(words, open(os.path.join(vdir, ep['id'] + '_words_raw.json'), 'w'))
+        ep['voice'] = 'voices/%s_raw.wav' % ep['id']; ep['words'] = 'voices/%s_words_raw.json' % ep['id']
+        json.dump(ep, open(ep_path, 'w'), ensure_ascii=False, indent=1)
     fast = base + '_voice.wav'
     words = speed_up(raw, fast, words, ep.get('speed', SPEED))
     json.dump(words, open(base + '_words.json', 'w'))

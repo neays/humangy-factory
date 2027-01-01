@@ -74,6 +74,11 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python pipeline/run_day.py "${{ needs.plan.outputs.day }}"
+      - name: Cache new voices in the repo (no credits spent on re-renders)
+        if: always()
+        run: |
+          git config user.email "actions@github.com"; git config user.name "humangy-bot"
+          git add voices episodes && git commit -qm "cache voices ${{ needs.plan.outputs.day }}" && git pull -q --rebase origin main && git push -q origin HEAD:main || echo "nothing to cache"
       - name: Previews (contact sheets pushed to branch 'previews')
         if: always()
         run: |
