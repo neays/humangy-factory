@@ -1,0 +1,36 @@
+name: HUMANGY voice only
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Short name (no spaces)'
+        required: true
+      text:
+        description: 'Script text'
+        required: true
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+      - name: Voice
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TEXT: ${{ github.event.inputs.text }}
+        run: python pipeline/voice_only.py "${{ github.event.inputs.name }}" "$TEXT"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out/voice && zip -q ../../voice.zip * && cd ../..
+          gh release create "voice-${{ github.event.inputs.name }}-${{ github.run_number }}" voice.zip --title "Voice ${{ github.event.inputs.name }}" --notes "voice + word timings"
