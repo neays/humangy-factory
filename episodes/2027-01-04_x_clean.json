@@ -1,0 +1,126 @@
+{
+ "id": "clean",
+ "publish": "2027-01-04 12:00 America/Bogota",
+ "scene": "shots_clean",
+ "title": "Can Your Pet Humans Stay Clean Without a Shower? 👽🛁 #shorts",
+ "description": "Gy tests 4 REAL ways humans kept clean before showers: Roman olive oil + strigil scraping, changing linen shirts instead of bathing, Roman fullers washing clothes in urine, and medieval public bathhouses.\n\n#pethuman #alien #history #shorts",
+ "sources": [
+  "Strigil & olive oil: The Met; Science Museum; National Geographic; PBS NOVA",
+  "Clean linen instead of bathing: History.com (Peter Ward, The Clean Body); Susan North, Sweet and Clean? (OUP 2020)",
+  "Roman fullers & urine: World History Encyclopedia; Journal of Roman Archaeology",
+  "Medieval public bathhouses: Routledge (Taylor & Francis) chapter on clean linen in early modern England"
+ ],
+ "text": "Can your pet humans stay clean without a shower? No soap. No hot water. Method one: the strigil. Romans covered themselves in olive oil, then scraped it off with a metal blade. Method two: the clean shirt. Some humans barely bathed. They changed their linen shirt and believed the shirt cleaned them. Method three: the fuller. Romans washed their clothes in a tub of urine. Then someone stomped on them. Method four: the bathhouse. Medieval towns had public baths. Strangers shared the water. I did their laundry today. The Roman way.",
+ "shots": [
+  [
+   "Can",
+   "C_hook"
+  ],
+  [
+   "No",
+   "C_dirty"
+  ],
+  [
+   "Method",
+   "C_oil1"
+  ],
+  [
+   "scraped",
+   "C_oil2"
+  ],
+  [
+   "Method#2",
+   "C_gy1"
+  ],
+  [
+   "Some",
+   "C_lin1"
+  ],
+  [
+   "They",
+   "C_lin2"
+  ],
+  [
+   "Method#3",
+   "C_ful1"
+  ],
+  [
+   "Romans#2",
+   "C_ful2"
+  ],
+  [
+   "Then",
+   "C_ful3"
+  ],
+  [
+   "Method#4",
+   "C_bath1"
+  ],
+  [
+   "Medieval",
+   "C_bath2"
+  ],
+  [
+   "I",
+   "C_gy2"
+  ],
+  [
+   "Roman#2",
+   "C_end"
+  ]
+ ],
+ "oneway": [
+  "C_oil1",
+  "C_lin1",
+  "C_ful1",
+  "C_bath1",
+  "C_end"
+ ],
+ "events": [
+  {
+   "kind": "label",
+   "at": "strigil.",
+   "small": "method 1",
+   "big": "the strigil",
+   "color": "orange",
+   "until": "Romans"
+  },
+  {
+   "kind": "label",
+   "at": "clean#2",
+   "small": "method 2",
+   "big": "the clean shirt",
+   "color": "blue",
+   "until": "Some"
+  },
+  {
+   "kind": "label",
+   "at": "fuller.",
+   "small": "method 3",
+   "big": "the fuller",
+   "color": "green",
+   "until": "Romans#2"
+  },
+  {
+   "kind": "stamp",
+   "at": "urine.",
+   "text": "URINE",
+   "dur": 1.2
+  },
+  {
+   "kind": "label",
+   "at": "bathhouse.",
+   "small": "method 4",
+   "big": "the bathhouse",
+   "color": "purple",
+   "until": "Medieval"
+  },
+  {
+   "kind": "emoji",
+   "at": "way.",
+   "sym": "!",
+   "dur": 1.5
+  }
+ ],
+ "sfx": []
+}
