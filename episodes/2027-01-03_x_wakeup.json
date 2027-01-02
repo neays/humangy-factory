@@ -135,5 +135,7 @@
   "W_pea1",
   "W_clock1",
   "W_all"
- ]
+ ],
+ "voice": "voices/wakeup_raw.wav",
+ "words": "voices/wakeup_words_raw.json"
 }
