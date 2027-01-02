@@ -122,5 +122,7 @@
    "dur": 1.5
   }
  ],
- "sfx": []
+ "sfx": [],
+ "voice": "voices/clean_raw.wav",
+ "words": "voices/clean_words_raw.json"
 }
