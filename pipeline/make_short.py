@@ -72,6 +72,10 @@ def speed_up(wav_in, wav_out, words, k=SPEED):
 def find_word(words, token, after=0):
     tok = token.split('#')[0]
     norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    if '#' in token:                      # 'word#n' = n-th occurrence in the whole script
+        n = int(token.split('#')[1]); hits = [i for i in range(len(words)) if norm(words[i][0]) == norm(tok)]
+        if len(hits) >= n and hits[n - 1] >= after:
+            return hits[n - 1]
     for i in range(after, len(words)):
         if norm(words[i][0]) == norm(tok):
             return i
@@ -234,6 +238,7 @@ def make(ep_path, outdir, voice=None, words_json=None):
     words = speed_up(raw, fast, words, ep.get('speed', SPEED))
     json.dump(words, open(base + '_words.json', 'w'))
     end = words[-1][2] + ep.get('tail', 0.9)
+    ONEWAY.update(ep.get('oneway', []))
     tl = build_timeline(ep, words, end)
     events = build_events(ep, words, end)
     extra = [(k, words[find_word(words, a)][1] + float(off)) for k, a, off in ep.get('sfx', [])]

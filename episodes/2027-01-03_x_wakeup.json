@@ -127,5 +127,13 @@
    "dur": 1.5
   }
  ],
- "sfx": []
+ "sfx": [],
+ "oneway": [
+  "W_candle1",
+  "W_candle2",
+  "W_knock1",
+  "W_pea1",
+  "W_clock1",
+  "W_all"
+ ]
 }
