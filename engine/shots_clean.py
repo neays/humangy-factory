@@ -94,6 +94,7 @@ def build():
     G.cyl('cl_jugb', 0.45, 0.9, (0, 0, 0.45), mat=T('jugm', (0.80, 0.48, 0.30)), parent=R['jug'], outline=0.015, r2=0.30, verts=24)
     G.cyl('cl_jugl', 0.25, 0.25, (0, 0, 1.0), mat=T('jugm', (0.80, 0.48, 0.30)), parent=R['jug'], outline=0.012, verts=24)
     G.cyl('cl_jugliq', 0.23, 0.02, (0, 0, 1.12), mat=T('urinem', (1.0, 0.88, 0.25)), parent=R['jug'], outline=0, verts=24)
+    R['stream'] = G.cyl('cl_stream', 0.035, 1.9, (0, 0, 0), mat=T('urinem', (1.0, 0.88, 0.25)), outline=0.003, verts=12)
     return R
 
 
@@ -108,7 +109,7 @@ def _reset(R):
             G.set_visible(o, True)
     for o in R['oil'] + R['dirt'] + R['stinkc'] + R['bubbles']:
         o.hide_render = True
-    G.set_visible(R['strigil'], False); G.set_visible(R['flask'], True); G.set_visible(R['jug'], False)
+    G.set_visible(R['strigil'], False); G.set_visible(R['flask'], True); G.set_visible(R['jug'], False); R['stream'].hide_render = True
     for h in R['hs']:
         shirt_color(h, None)
 
@@ -160,7 +161,8 @@ def update(R, shot, k):
         for i, s in enumerate(R['stinkc'][:n]):
             s.hide_render = False
             ph = (t * 0.6 + i / n) % 1.0
-            s.location = (origin[0] - 0.12 + 0.06 * i + 0.03 * math.sin(t * 6 + i), origin[1], origin[2] + 0.45 * ph)
+            side = -1 if i % 2 else 1
+            s.location = (origin[0] + side * (0.26 + 0.03 * (i // 2)) + 0.02 * math.sin(t * 6 + i), origin[1], origin[2] + 0.45 * ph)
             s.rotation_euler = (0, math.radians(15 * math.sin(t * 5 + i)), 0); s.scale = (1, 1, 1 - ph)
 
     def hide_builds():
@@ -258,10 +260,13 @@ def update(R, shot, k):
     elif shot in ('C_end', 'C_wide'):
         crowd(dirty=False)
         if shot == 'C_end':
+            apply_build(R, 'ful', 1.0)
             G.set_visible(R['jug'], True)
             u = smooth(min(1, p * 1.2))
-            R['jug'].location = (fx + 0.05, fy + 0.10, 3.2 - 1.75 * u)
-            R['jug'].rotation_euler = (0, math.radians(-35 * u), 0)
+            R['jug'].location = (fx - 0.55, fy + 0.05, 3.6 - 1.25 * u)
+            R['jug'].rotation_euler = (0, math.radians(55 * u), 0)
+            st = R['stream']; st.hide_render = u < 0.95
+            st.location = (fx - 0.02, fy + 0.05, 1.32); st.scale = (1, 1, 1 + 0.03 * math.sin(t * 20))
             gy.set(t, lidL=0.1, lidR=0.15, look=(0.3, 1.0), smile=2.2, open_=0.15, head=(18, 0, 0), lean=12, armL=ST.ARML, armR=(-100, -20, 0), glow=0.8)
             v = smooth(min(1, max(0, (p - 0.3) * 2)))
             for i, h in enumerate((h0, h1, h3, hN)):
